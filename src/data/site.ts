@@ -7,6 +7,7 @@ export const navItems = [
 ];
 
 export const relatedNav = [
+  { href: '/nearby/', label: '周辺の見どころ' },
   { href: '/food/', label: '周辺で味わう' },
   { href: '/photo-spots/', label: '撮影ガイド' },
   { href: '/faq/', label: 'よくある質問' }
