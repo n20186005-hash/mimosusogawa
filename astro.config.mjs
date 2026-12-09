@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-const site = process.env.PUBLIC_SITE_URL?.trim() || 'https://mimosusogawa.com';
+import { siteOrigin } from './site-origin.mjs';
 
 export default defineConfig({
-  ...(site ? { site } : {}),
+  site: siteOrigin,
   output: 'static',
   build: {
     format: 'directory'
