@@ -19,15 +19,11 @@ pnpm check:build
 
 生成物は `dist/` に出力されます。静的サイトとして配信できます。
 
-公開先のURLが決まったら、ビルド時に `PUBLIC_SITE_URL` を設定すると、各ページに正規URLと絶対形式の共有画像URLが出力されます。
-
-```sh
-PUBLIC_SITE_URL=https://mimosusogawa.com pnpm build
-```
+各ページの正規URLと共有画像URLは、公開先の `https://mimosusogawa.com` を基準に出力されます。
 
 ## Cloudflare Workers への手動デプロイ
 
-本サイトは静的サイト（`output: 'static'`）です。ビルド後に出来た `dist/` の中身を Cloudflare Workers の静的アセットとしてアップロードしてください。アップロード不要なファイル（node_modules・.astro・dist の元ファイルなど）は `.gitignore` で除外しています。
+`pnpm deploy` で、ビルド後に Worker と静的アセットをまとめてデプロイできます。公開ドメインへの HTTP リクエストは、パスとクエリを保ったまま HTTPS に 301 リダイレクトします。
 
 ## 追加された機能
 
