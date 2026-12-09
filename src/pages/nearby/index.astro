@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero.astro';
 import ResponsiveImage from '@/components/ResponsiveImage.astro';
 import { nearbyPlaces } from '@/data/nearby';
 ---
-<Layout title="みもすそ川公園の周辺の見どころ｜下関・門司側へ" description="みもすそ川公園と組み合わせる独立した立ち寄り先の案内。下関側の赤間神宮・唐戸市場と門司港側の旧門司税関を、写真、地図、見学条件、よくある質問から選べます。">
+<Layout title="みもすそ川公園の周辺の見どころ｜下関・門司側へ" description="みもすそ川公園と組み合わせる独立した立ち寄り先の案内。下関と門司港の神社、市場、駅舎や歴史的建物を、写真、地図、見学条件から選べます。">
   <PageHero eyebrow="海峡の旅を、もう一歩" title="周辺の見どころ" lead="下関側と門司側を分けて、次の立ち寄り先を選びましょう。公園と同じ場所として扱わず、それぞれの入口や見学条件を確かめて向かいます。" image="/images/hero-statues.jpg" imageAlt="みもすそ川公園の源義経・平知盛像と関門橋" />
   <section class="section"><div class="shell">
     <div class="nearby-directory">{nearbyPlaces.map((place) => <article><a href={`/nearby/${place.slug}/`}><ResponsiveImage src={place.image} alt={place.imageAlt} loading="lazy" /><div><p class="kicker">{place.region}</p><h2>{place.name}</h2><p>{place.lead}</p><span class="text-link">見学の案内を見る →</span></div></a></article>)}</div>
