@@ -1,0 +1,105 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { nearbyPlaces } from '@/data/nearby';
+
+export function getStaticPaths() {
+  return nearbyPlaces.map((place) => ({ params: { slug: place.slug }, props: { place } }));
+}
+const { place } = Astro.props;
+const origin = 'https://mimosusogawa.com';
+const url = `${origin}/nearby/${place.slug}/`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'TouristAttraction', '@id': `${url}#place`, name: place.name, url, image: `${origin}${place.image}`, address: place.address, hasMap: place.mapUrl },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: place.faq.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'みもすそ川公園', item: `${origin}/` }, { '@type': 'ListItem', position: 2, name: '周辺の見どころ', item: `${origin}/nearby/` }, { '@type': 'ListItem', position: 3, name: place.name, item: url }] }
+];
+---
+
+<Layout title={place.title} description={place.description} image={place.image} schema={schema}>
+  <PageHero eyebrow={place.eyebrow} title={place.name} lead={place.lead} image={place.image} imageAlt={place.imageAlt} />
+  <div class="shell nearby-credit">
+    <span>{place.imageCredit}</span>
+    <a href={place.imageSource} target="_blank" rel="noopener noreferrer">写真の出典</a>
+    {place.imageLicense && <a href={place.imageLicense} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>}
+  </div>
+  <section class="section">
+    <div class="shell narrow">
+      <p class="kicker">{place.region} · 情報確認：{place.checked}</p>
+      <h2>{place.name}へ、何を見に行く？</h2>
+      <p class="nearby-lead">{place.intro}</p>
+      <p><a class="button button--primary" href={place.mapUrl} target="_blank" rel="noopener noreferrer">地図で場所を確認 <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="shell">
+      <SectionHeading eyebrow="訪問前に" title="予定を決める、三つのヒント。" />
+      <div class="nearby-grid">{place.tips.map(([title, body]) => <article class="nearby-card"><h3>{title}</h3><p>{body}</p></article>)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell">
+      <SectionHeading eyebrow="見どころ" title="場所を知って、見学を深める。" />
+      <div class="nearby-grid">{place.highlights.map(([title, body]) => <article class="nearby-card"><h3>{title}</h3><p>{body}</p></article>)}</div>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="shell narrow">
+      <SectionHeading eyebrow="基本情報" title="場所・時間・料金を分けて確認。" />
+      <dl class="nearby-facts">{place.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+      <p class="nearby-note">掲載した時間・料金は{place.checked}に参照した案内に基づきます。対象施設の範囲と、出発前の最新情報をあわせて確認してください。</p>
+      <h3>みもすそ川公園との移動</h3>
+      <p>{place.transport}</p>
+      <p><a class="text-link" href="/access/">公園へのアクセスを見る →</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell narrow">
+      <SectionHeading eyebrow="見学の組み立て" title="三つの場面から、歩き方を選ぶ。" />
+      <ol class="nearby-route">{place.route.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol>
+      <h3>訪問時の注意</h3><p>{place.notices}</p>
+      <h3>写真を撮るなら</h3><p>{place.photoTip}</p>
+      <h3>宿泊を組み合わせるなら</h3><p>{place.stayTip}</p>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="shell narrow">
+      <SectionHeading eyebrow="出発前の疑問" title={`${place.name}のよくある質問`} />
+      <div class="faq-list">
+        {place.faq.map(([question, answer]) => <details><summary><span class="faq-list__q">問</span><span>{question}</span><span class="faq-list__toggle" aria-hidden="true"></span></summary><div class="faq-list__answer"><p>{answer}</p></div></details>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell narrow">
+      <h2>住所と地図</h2><p>{place.address}</p>
+      <p><a class="text-link" href={place.mapUrl} target="_blank" rel="noopener noreferrer">Google マップで経路を調べる ↗</a></p>
+      <h3>参照した案内</h3>
+      <ul class="nearby-sources">{place.sources.map(([label, href]) => <li><a href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a></li>)}</ul>
+      <p class="nearby-note">編集：みもすそ川公園 旅の案内 · 確認日：{place.checked}</p>
+      <div class="nearby-links"><a class="text-link" href="/nearby/">周辺の見どころ一覧 →</a><a class="text-link" href="/">みもすそ川公園へ戻る →</a></div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nearby-credit { display:flex; flex-wrap:wrap; gap:6px 16px; padding-top:14px; font-size:.7rem; line-height:1.8; color:var(--ink-soft); }
+  .nearby-credit a,.nearby-sources a { color:var(--bronze); text-decoration:underline; text-underline-offset:3px; }
+  .nearby-lead { font-size:1rem; line-height:2; }
+  .nearby-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+  .nearby-card { padding:30px; background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md); }
+  .nearby-card h3 { font-family:var(--serif); font-size:1.15rem; line-height:1.7; }
+  .nearby-card p { font-size:.85rem; line-height:2; color:var(--ink-soft); }
+  .nearby-facts { margin:24px 0; border-top:1px solid var(--line); }
+  .nearby-facts div { display:grid; grid-template-columns:160px minmax(0,1fr); gap:18px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .nearby-facts dt { font-weight:700; color:var(--navy); }
+  .nearby-facts dd { margin:0; line-height:1.9; }
+  .nearby-note { font-size:.75rem; line-height:1.9; color:var(--ink-soft); }
+  .nearby-route { list-style:none; padding:0; counter-reset:nearby; }
+  .nearby-route li { counter-increment:nearby; border-left:2px solid var(--bronze); padding:4px 0 20px 24px; margin:24px 0; }
+  .nearby-route h3::before { content:counter(nearby,decimal-leading-zero) "　"; color:var(--bronze); }
+  .nearby-sources { padding-left:1.2em; line-height:2.2; }
+  .nearby-links { display:flex; flex-wrap:wrap; gap:20px; margin-top:30px; }
+  @media(max-width:720px) { .nearby-grid{grid-template-columns:1fr}.nearby-card{padding:24px}.nearby-facts div{grid-template-columns:1fr;gap:6px}.nearby-credit{font-size:.65rem} }
+</style>

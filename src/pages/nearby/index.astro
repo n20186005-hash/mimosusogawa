@@ -1,0 +1,16 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ResponsiveImage from '@/components/ResponsiveImage.astro';
+import { nearbyPlaces } from '@/data/nearby';
+---
+<Layout title="みもすそ川公園の周辺の見どころ｜下関・門司側へ" description="みもすそ川公園と組み合わせる独立した立ち寄り先の案内。下関側の赤間神宮・唐戸市場と門司港側の旧門司税関を、写真、地図、見学条件、よくある質問から選べます。">
+  <PageHero eyebrow="海峡の旅を、もう一歩" title="周辺の見どころ" lead="下関側と門司側を分けて、次の立ち寄り先を選びましょう。公園と同じ場所として扱わず、それぞれの入口や見学条件を確かめて向かいます。" image="/images/hero-statues.jpg" imageAlt="みもすそ川公園の源義経・平知盛像と関門橋" />
+  <section class="section"><div class="shell">
+    <div class="nearby-directory">{nearbyPlaces.map((place) => <article><a href={`/nearby/${place.slug}/`}><ResponsiveImage src={place.image} alt={place.imageAlt} loading="lazy" /><div><p class="kicker">{place.region}</p><h2>{place.name}</h2><p>{place.lead}</p><span class="text-link">見学の案内を見る →</span></div></a></article>)}</div>
+    <p class="back"><a class="text-link" href="/itineraries/">時間別のモデルコースを確認 →</a></p>
+  </div></section>
+</Layout>
+<style>
+  .nearby-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.nearby-directory article{overflow:hidden;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md)}.nearby-directory a{display:block;color:inherit;text-decoration:none}.nearby-directory :global(img){width:100%;height:280px;object-fit:cover}.nearby-directory article div{padding:28px}.nearby-directory h2{font-family:var(--serif);font-size:1.6rem}.nearby-directory article p{line-height:1.9}.back{margin-top:36px}@media(max-width:720px){.nearby-directory{grid-template-columns:1fr}.nearby-directory :global(img){height:230px}.nearby-directory article div{padding:24px}}
+</style>
